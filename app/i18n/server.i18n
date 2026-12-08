@@ -220,6 +220,22 @@ ru> Реальные фотографии людей (LFW и ваши). Для �
 en> Real photos of people (LFW and yours). To compare methods you need people with at least two photos.
 kk> Адамдардың нақты фотосуреттері (LFW және сіздікі). Әдістерді салыстыру үшін кемінде екі фотосы бар адамдар қажет.
 
+ru> Синтетические лица (datasets/faces/SYNTH/)
+en> Synthetic faces (datasets/faces/SYNTH/)
+kk> Синтетикалық беттер (datasets/faces/SYNTH/)
+
+ru> Лица нарисованы программой, реальные люди не использованы. Снимки одного человека различаются поворотом головы, светом, мимикой и качеством.
+en> The faces are drawn by a program, no real people are used. Shots of one person differ in head rotation, lighting, expression and quality.
+kk> Беттерді бағдарлама салған, нақты адамдар пайдаланылмаған. Бір адамның суреттері бастың бұрылуымен, жарықпен, мимикамен және сапасымен ерекшеленеді.
+
+ru> Реальные фотографии людей (LFW и ваши) и синтетические лица. Для сравнения методов нужны люди минимум с двумя фото.
+en> Real photos of people (LFW and yours) and synthetic faces. To compare methods you need people with at least two photos.
+kk> Адамдардың нақты фотосуреттері (LFW және сіздікі) және синтетикалық беттер. Әдістерді салыстыру үшін кемінде екі фотосы бар адамдар қажет.
+
+ru> Синтетические лица, реальных людей нет. Для сравнения методов нужны люди минимум с двумя фото.
+en> Synthetic faces, no real people. To compare methods you need people with at least two photos.
+kk> Синтетикалық беттер, нақты адамдар жоқ. Әдістерді салыстыру үшін кемінде екі фотосы бар адамдар қажет.
+
 ru> Галерея «{0}» (datasets/faces/{1}/<имя>/)
 en> Gallery “{0}” (datasets/faces/{1}/<name>/)
 kk> «{0}» галереясы (datasets/faces/{1}/<аты>/)

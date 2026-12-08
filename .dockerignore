@@ -1,0 +1,21 @@
+.git
+.idea
+.claude
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.env
+data
+labplus_data
+tests
+docs
+supplement_S1
+update_*.zip
+# крупные данные: реальные наборы в образ не входят, модели лица скачиваются при старте
+datasets/real
+models/*.onnx
+models/*.caffemodel
+models/*.prototxt
+models/tts
+app/web/vendor

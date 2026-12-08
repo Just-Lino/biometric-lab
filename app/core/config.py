@@ -34,6 +34,8 @@ class Settings(BaseSettings):
     subject_header: str | None = None  # имя заголовка с ID пользователя от сайта-хозяина (например X-User-Id); не задан: пользователи анонимны
     cookie_secure: bool = False  # true: cookie сессии с флагом Secure (только по HTTPS); локально по http оставьте false
 
+    enable_docs: bool = True  # false: отключить /docs, /redoc и /openapi.json (для публичного сервера); локально оставьте true
+
     auto_download_models: bool = True  # скачать YuNet/SFace для модуля лица при старте
 
     @property

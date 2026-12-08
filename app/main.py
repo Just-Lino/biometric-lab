@@ -50,7 +50,8 @@ async def lifespan(_: FastAPI):
     close_pools()  # пулы соединений PostgreSQL закрываются при остановке; для SQLite ничего не делает
 
 
-app = FastAPI(title=settings.app_name, version="0.1.0", lifespan=lifespan)
+_docs = {} if settings.enable_docs else {"docs_url": None, "redoc_url": None, "openapi_url": None}   # ENABLE_DOCS=false: карту API не показываем
+app = FastAPI(title=settings.app_name, version="0.1.0", lifespan=lifespan, **_docs)
 app.add_middleware(i18n.I18nMiddleware)  # язык запроса (ru, kk, en) и перевод JSON-ответов; внутренний слой: до сжатия GZip
 app.add_middleware(SecurityHeadersMiddleware)
 app.add_middleware(SessionMiddleware)  # анонимная сессия (cookie): загруженные изображения видны только их владельцу

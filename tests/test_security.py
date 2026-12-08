@@ -59,3 +59,20 @@ def test_upload_limits_are_enforced(monkeypatch):
 def test_tutor_output_is_escaped_in_page():
     html = open("app/web/index.html", encoding="utf-8").read()
     assert "esc(r.answer)" in html and "esc(err.message)" in html
+
+
+def test_docs_can_be_disabled(monkeypatch):
+    """ENABLE_DOCS=false: страницы документации API и схема не отдаются (проверяем на отдельном приложении с теми же настройками)."""
+    import importlib
+    from fastapi.testclient import TestClient
+    from app.core.config import settings
+    import app.main as main
+    monkeypatch.setattr(settings, "enable_docs", False)
+    try:
+        importlib.reload(main)
+        with TestClient(main.app) as c:
+            assert all(c.get(p).status_code == 404 for p in ("/docs", "/redoc", "/openapi.json"))
+            assert c.get("/health").status_code == 200
+    finally:
+        monkeypatch.undo()
+        importlib.reload(main)

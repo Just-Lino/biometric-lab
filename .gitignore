@@ -15,6 +15,7 @@ datasets/real/
 # галерея лиц (LFW и ваши фото): тысячи фото реальных людей, в репозиторий не кладём
 datasets/faces/*
 !datasets/faces/README.txt
+!datasets/faces/SYNTH/
 # архивы обновлений
 update_*.zip
 # профили голоса LAB+ (числа шаблона)

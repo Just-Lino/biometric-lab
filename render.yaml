@@ -1,0 +1,16 @@
+# Blueprint для Render.com: «New + → Blueprint», выбрать репозиторий, дальше всё по этому файлу.
+# Один экземпляр: состояние лаборатории (загрузки, обучение) хранится в памяти процесса, см. README «Ограничения при деплое».
+services:
+  - type: web
+    name: biometric-lab
+    runtime: docker
+    plan: free          # для комфортной работы с обучением сети лучше starter (512 МБ у free может не хватить)
+    healthCheckPath: /
+    numInstances: 1
+    envVars:
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: ENABLE_DOCS
+        value: "false"
+      - key: TUTOR_PROVIDER
+        value: rule
