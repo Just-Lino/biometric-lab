@@ -26,9 +26,6 @@ GALLERY = Path(__file__).resolve().parents[3] / "datasets" / "faces"
 EXT = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
 MAX_SIDE = 640
 SCAN_TTL = 60  # секунд: список файлов галереи не перечитывается при каждом запросе (в LFW это около секунды)
-SYNTH = "SYNTH"  # источник с синтетическими лицами (scripts/generate_faces.py): реальных людей в нём нет
-SYNTH_TITLE = "Синтетические лица (datasets/faces/SYNTH/)"
-SYNTH_NOTE = "Лица нарисованы программой, реальные люди не использованы. Снимки одного человека различаются поворотом головы, светом, мимикой и качеством."
 FLAT = "gallery"  # источник для папок людей прямо в datasets/faces/<человек>/ (старая раскладка)
 LM_NAMES = ["левый глаз", "правый глаз", "нос", "левый угол рта", "правый угол рта"]
 LM_COLORS = [(0, 220, 0), (0, 220, 0), (0, 0, 255), (255, 120, 0), (255, 120, 0)]
@@ -175,17 +172,12 @@ class FaceModule(BiometricModule):
         det, emb = available_detectors(), available_embedders()
         missing = [DETECTORS[k] for k in ("yunet", "ssd", "ultraface") if not det[k]] + [EMBEDDERS[k] for k in ("sface", "arcface") if not emb[k]]
         neural_emb = emb["sface"] or emb["arcface"]
-        real_src = {s for s in allsrc if s != SYNTH}
-        any_real = any(s in real_src for s in allsrc)
-        sources = [{"id": "all", "title": "Все источники галереи", "real": any_real, "images": sum(len(v) for v in people.values()),
-                    "note": ("Реальные фотографии людей (LFW и ваши) и синтетические лица. " if any_real and SYNTH in allsrc else
-                             "Реальные фотографии людей (LFW и ваши). " if any_real else "Синтетические лица, реальных людей нет. ")
-                            + "Для сравнения методов нужны люди минимум с двумя фото."}]
+        sources = [{"id": "all", "title": "Все источники галереи", "real": True, "images": sum(len(v) for v in people.values()),
+                    "note": "Реальные фотографии людей (LFW и ваши). Для сравнения методов нужны люди минимум с двумя фото."}]
         for src, ppl in allsrc.items():
-            syn = src == SYNTH
-            sources.append({"id": src, "title": SYNTH_TITLE if syn else "Ваши фото (datasets/faces/<имя>/)" if src == FLAT else f"Галерея «{src}» (datasets/faces/{src}/<имя>/)",
-                            "real": not syn, "images": sum(len(v) for v in ppl.values()), "persons": len(ppl),
-                            "note": SYNTH_NOTE if syn else "Реальные фотографии людей. Метрики зависят от детектора и признаков; сравните методы на одном наборе."})
+            sources.append({"id": src, "title": "Ваши фото (datasets/faces/<имя>/)" if src == FLAT else f"Галерея «{src}» (datasets/faces/{src}/<имя>/)",
+                            "real": True, "images": sum(len(v) for v in ppl.values()), "persons": len(ppl),
+                            "note": "Реальные фотографии людей. Метрики зависят от детектора и признаков; сравните методы на одном наборе."})
         return {
             "detectors": det, "embedders": emb, "sources": sources, "default_source": "all",
             "persons": len(people), "images": sum(len(v) for v in people.values()),

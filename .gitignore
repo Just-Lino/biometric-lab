@@ -11,11 +11,11 @@ models/*.onnx
 models/tts/
 app/web/vendor/
 data/trained/
-datasets/real/
-# галерея лиц (LFW и ваши фото): тысячи фото реальных людей, в репозиторий не кладём
+# галерея лиц: в репозитории наборы для показа (LFW, London); свои фото не коммитим
 datasets/faces/*
 !datasets/faces/README.txt
-!datasets/faces/SYNTH/
+!datasets/faces/LFW/
+!datasets/faces/London/
 # архивы обновлений
 update_*.zip
 # профили голоса LAB+ (числа шаблона)
